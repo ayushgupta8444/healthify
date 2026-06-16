@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Analysis</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Top Navigation -->
+        <header class="top-nav">
+            <div class="logo">
+                <span class="pulse-dot"></span>
+                <h1>Health <span class="fw-light">Analysis</span></h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active">Intelligence Center</a>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section id="upload-section" class="upload-container">
+                <div class="glow-box">
+                    <div class="upload-area" id="drop-zone">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        </div>
+                        <h3>Upload Clinical Dataset</h3>
+                        <p>Supported formats: CSV, XLSX. Data is encrypted in transit.</p>
+                        <input type="file" id="file-input" accept=".csv, .xlsx, .xls" hidden>
+                        <button class="btn-primary" onclick="document.getElementById('file-input').click()">Select Secure File</button>
+                    </div>
+                </div>
+                <div id="loading-indicator" class="hidden glow-box">
+                    <div class="loader-ring"></div>
+                    <p class="mt-2 text-cyan">Initializing AI Analysis Pipeline...</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="hidden">
+                <div class="dashboard-header">
+                    <h2>Clinical Insights</h2>
+                    <div class="controls">
+                        <select id="dosha-filter" class="glass-select">
+                            <option value="All Diseases">Filter by Condition</option>
+                        </select>
+                        <button id="clear-btn" class="btn-outline">Reset Workspace</button>
+                    </div>
+                </div>
+
+                <!-- Top Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <h4>Total Records Analyzed</h4>
+                            <span class="icon-bg purple"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+                        </div>
+                        <h2 id="metric-patients" class="text-white">0</h2>
+                        <div class="trend positive">↑ 100% processing rate</div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <h4>Avg Recovery Estimation</h4>
+                            <span class="icon-bg cyan"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                        </div>
+                        <h2><span id="metric-recovery" class="text-white">0</span> <span class="unit">Days</span></h2>
+                        <div class="trend neutral">Based on RF prediction</div>
+                    </div>
+
+                    <div class="metric-card glass-panel">
+                        <div class="metric-header">
+                            <h4>Dominant Cluster</h4>
+                            <span class="icon-bg green"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></span>
+                        </div>
+                        <h2 id="metric-condition" class="text-green">N/A</h2>
+                        <div class="trend positive">KMeans identified</div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="main-charts-area">
+                    <div class="chart-container glass-panel">
+                        <div class="chart-header">
+                            <h3>Recovery Trajectory by Age</h3>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="ageChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="side-charts">
+                        <div class="chart-container glass-panel">
+                            <div class="chart-header">
+                                <h3>Demographic Breakdown</h3>
+                            </div>
+                            <div class="chart-wrapper small">
+                                <canvas id="genderChart"></canvas>
+                            </div>
+                        </div>
+                        <div class="chart-container glass-panel">
+                            <div class="chart-header">
+                                <h3>Interaction Modality</h3>
+                            </div>
+                            <div class="chart-wrapper small">
+                                <canvas id="visitChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>
